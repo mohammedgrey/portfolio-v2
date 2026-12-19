@@ -15,23 +15,19 @@ const useExperience = () => {
       highlights: [
         {
           id: "squad",
-          text: "Lead a squad of 6+ engineers across 8+ healthcare products on Seha, the national health platform, from requirements to production.",
-        },
-        {
-          id: "frontend",
-          text: "Build the frontend of the squad's products with React and TypeScript, including eligibility, provider onboarding and referrals.",
+          text: "Lead a squad of 6+ developers across 8+ healthcare products on Seha, the national health platform, from requirements to production.",
         },
         {
           id: "integrations",
-          text: "Lead design decisions for the squad's integrations with national health insurance systems.",
+          text: "Lead design decisions for the squad's integrations with CNHI, covering patient eligibility and referrals.",
         },
         {
-          id: "backend",
-          text: "Build backend services in .NET and SQL Server, including approval workflows, scheduled jobs and 150+ automated tests.",
+          id: "engineering",
+          text: "Build frontend features with React and TypeScript and backend features with .NET and SQL Server, backed by 150+ automated tests.",
         },
         {
           id: "support",
-          text: "Support live products, including financial reporting, by investigating production issues and safely correcting data.",
+          text: "Investigate and resolve production issues in live products, including safely correcting data in SQL Server.",
         },
         {
           id: "ai-workflow",
@@ -43,7 +39,7 @@ const useExperience = () => {
         },
         {
           id: "login-tool",
-          text: "Built an internal login tool that cut manual test setup time by 70% for the development and QA teams.",
+          text: "Build automation tools that speed up development and testing, such as a Seha sign-in tool that cut test setup time by 70%.",
         },
       ],
       technologies: [

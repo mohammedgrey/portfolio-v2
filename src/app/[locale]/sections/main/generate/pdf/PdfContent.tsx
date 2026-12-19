@@ -66,15 +66,6 @@ const PdfContent: FC<PdfContentProps> = ({ config }) => {
     }))
     .filter((category) => category.skills.length > 0);
 
-  const [currentJob, ...previousJobs] = experienceItems;
-  const visibleExperience = [
-    {
-      ...currentJob,
-      highlights: pickEnabled(currentJob.highlights, config.highlights),
-    },
-    ...previousJobs,
-  ];
-
   const sections: Record<ResumeSectionId, ReactNode> = {
     skills: visibleSkills.length > 0 && (
       <PdfSection
@@ -98,7 +89,7 @@ const PdfContent: FC<PdfContentProps> = ({ config }) => {
         iconSrc="/assets/icons/icons8/section-experience-icon.png"
         itemGap={8}
       >
-        {visibleExperience.map((experience) => (
+        {experienceItems.map((experience) => (
           <PdfExperienceItem
             key={experience.id}
             experience={experience}

@@ -1,4 +1,3 @@
-import useExperience from "@/hooks/data/useExperience";
 import useSkills from "@/hooks/data/useSkills";
 import { useMemo } from "react";
 import { useDebounceValue, useLocalStorage } from "usehooks-ts";
@@ -14,17 +13,12 @@ const PREVIEW_DELAY_MS = 400;
 
 const useResumeConfig = () => {
   const { skillCategories } = useSkills();
-  const { experienceItems } = useExperience();
-
-  // The most recent job is the one whose highlights can be picked and reordered.
-  const currentJob = experienceItems[0];
 
   const defaultConfig: ResumeConfigState = {
     showBio: true,
     sections: buildToggles(RESUME_SECTION_IDS),
     skillGroups: buildToggles(skillCategories.map(({ id }) => id)),
     hiddenSkills: [],
-    highlights: buildToggles(currentJob.highlights.map(({ id }) => id)),
   };
 
   const [config, setConfig, resetConfig] = useLocalStorage<ResumeConfigState>(
@@ -55,7 +49,6 @@ const useResumeConfig = () => {
     isPdfOutdated: serializedConfig !== serializedPdfConfig,
     isDefault: serializedConfig === JSON.stringify(defaultConfig),
     skillCategories,
-    currentJob,
   };
 };
 

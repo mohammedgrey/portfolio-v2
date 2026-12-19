@@ -22,7 +22,6 @@ export type ResumeConfigProps = Readonly<
     | "resetConfig"
     | "isDefault"
     | "skillCategories"
-    | "currentJob"
   >
 >;
 
@@ -32,7 +31,6 @@ const ResumeConfig: FC<ResumeConfigProps> = ({
   resetConfig,
   isDefault,
   skillCategories,
-  currentJob,
 }) => {
   const t = useAppTranslations("HomePage");
 
@@ -99,26 +97,11 @@ const ResumeConfig: FC<ResumeConfigProps> = ({
         </div>
       ),
     },
-    {
-      label: t("generate.builder.highlightsTitle", {
-        company: currentJob.company,
-      }),
-      content: (
-        <SortableToggleList
-          items={config.highlights}
-          getLabel={(id) =>
-            currentJob.highlights.find((highlight) => highlight.id === id)
-              ?.text ?? id
-          }
-          onChange={(highlights) => updateConfig({ highlights })}
-        />
-      ),
-    },
   ];
 
   return (
-    <Card className="gap-4 p-4 lg:min-h-0 lg:flex-1">
-      <div className="space-y-2">
+    <Card className="gap-4 overflow-hidden py-0 pt-4 lg:min-h-0 lg:flex-1">
+      <div className="space-y-2 px-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-lg font-semibold">{t("generate.customize")}</h3>
           <Button
@@ -139,7 +122,8 @@ const ResumeConfig: FC<ResumeConfigProps> = ({
       <AppTabs
         tabs={tabs}
         containerClassName="lg:min-h-0 lg:flex-1"
-        contentContainerClassName="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+        tabsContainerClassName="px-4"
+        contentContainerClassName="px-4 pb-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
       />
     </Card>
   );

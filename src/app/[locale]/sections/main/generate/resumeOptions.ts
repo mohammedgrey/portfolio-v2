@@ -7,7 +7,6 @@ const resumeConfigSchema = z.object({
   sections: z.array(orderedToggleSchema),
   skillGroups: z.array(orderedToggleSchema),
   hiddenSkills: z.array(z.string()),
-  highlights: z.array(orderedToggleSchema),
 });
 
 /** An item the visitor can include or leave out; its place in the list is its place in the resume. */
@@ -57,7 +56,6 @@ export const parseResumeConfig = (
       hiddenSkills: saved.hiddenSkills,
       sections: mergeToggles(saved.sections, defaults.sections),
       skillGroups: mergeToggles(saved.skillGroups, defaults.skillGroups),
-      highlights: mergeToggles(saved.highlights, defaults.highlights),
     };
   } catch {
     return defaults;
