@@ -6,7 +6,7 @@ const useInterests = () => {
       id: "rzerve",
       title: "Rzerve (Startup)",
       description:
-        "Built a booking SaaS product with a friend, designed to be flexible enough for any type of business, using Vue.js and Nuxt.js",
+        "Built a booking SaaS product as a founding team member, shaping product and business decisions, designed to fit any type of business, using Vue.js and Nuxt.js",
       category: "Startup",
     },
     {
