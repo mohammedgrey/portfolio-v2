@@ -74,6 +74,7 @@ export enum TechEnum {
   OAuth = "OAuth 2.0",
   OpenApi = "OpenAPI / Swagger",
   Postman = "Postman",
+  ApiTesting = "API Testing",
   WebSockets = "WebSockets",
   TSQL = "T-SQL",
   PowerAutomate = "Power Automate",

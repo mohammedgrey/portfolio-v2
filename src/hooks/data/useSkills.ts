@@ -39,7 +39,7 @@ const useSkills = () => {
         TechEnum.FHIR,
         TechEnum.OAuth,
         TechEnum.OpenApi,
-        TechEnum.Postman,
+        TechEnum.ApiTesting,
         TechEnum.WebSockets,
       ],
     },

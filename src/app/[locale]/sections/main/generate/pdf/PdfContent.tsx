@@ -135,6 +135,90 @@ const PdfContent: FC<PdfContentProps> = ({ config }) => {
     config.sections,
   ).map(({ id }) => id);
 
+  const footerContent = (
+    <>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          flexGrow: 1,
+          flexShrink: 1,
+          maxWidth: "78%",
+          marginRight: 10,
+        }}
+      >
+        {languages.length > 0 && (
+          <>
+            <Image
+              src="/assets/icons/icons8/globe-icon.png"
+              style={{
+                width: 10,
+                height: 10,
+                objectFit: "contain",
+                marginRight: 5,
+              }}
+            />
+            <Text
+              style={{
+                ...styles.text,
+                fontSize: styleUtils.fontSizes.small,
+                fontWeight: styleUtils.fontWeights.semiBold,
+                color: styleUtils.colors.text.title,
+                marginRight: 4,
+              }}
+            >
+              Languages:
+            </Text>
+            <Text
+              style={{
+                ...styles.text,
+                fontSize: styleUtils.fontSizes.small,
+                fontWeight: styleUtils.fontWeights.medium,
+                color: styleUtils.colors.text.body,
+                flexShrink: 1,
+                lineHeight: 1.2,
+              }}
+            >
+              {languagesText}
+            </Text>
+          </>
+        )}
+      </View>
+
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          flexShrink: 0,
+          width: 84,
+        }}
+      >
+        {footerSocials.map((social) => (
+          <View
+            key={social.key}
+            style={{
+              width: 24,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Link src={social.link}>
+              <Image
+                src={socialIconMap[social.key]}
+                style={{
+                  width: social.key === "whatsapp" ? 17 : 16,
+                  height: social.key === "whatsapp" ? 17 : 16,
+                  objectFit: "contain",
+                }}
+              />
+            </Link>
+          </View>
+        ))}
+      </View>
+    </>
+  );
+
   return (
     <Page size="A4" style={styles.page}>
       {/* Header with profile and contact info */}
@@ -160,6 +244,15 @@ const PdfContent: FC<PdfContentProps> = ({ config }) => {
       {/* Footer Languages */}
       {(languages.length > 0 || socials.length > 0) && (
         <View
+          fixed
+          // react-pdf passes totalPages at runtime, but its types leave it out.
+          render={({
+            pageNumber,
+            totalPages,
+          }: {
+            pageNumber: number;
+            totalPages?: number;
+          }) => (pageNumber === totalPages ? footerContent : null)}
           style={{
             ...styles.footer,
             left: 24,
@@ -168,87 +261,7 @@ const PdfContent: FC<PdfContentProps> = ({ config }) => {
             alignItems: "center",
             justifyContent: "space-between",
           }}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              flexGrow: 1,
-              flexShrink: 1,
-              maxWidth: "78%",
-              marginRight: 10,
-            }}
-          >
-            {languages.length > 0 && (
-              <>
-                <Image
-                  src="/assets/icons/icons8/globe-icon.png"
-                  style={{
-                    width: 10,
-                    height: 10,
-                    objectFit: "contain",
-                    marginRight: 5,
-                  }}
-                />
-                <Text
-                  style={{
-                    ...styles.text,
-                    fontSize: styleUtils.fontSizes.small,
-                    fontWeight: styleUtils.fontWeights.semiBold,
-                    color: styleUtils.colors.text.title,
-                    marginRight: 4,
-                  }}
-                >
-                  Languages:
-                </Text>
-                <Text
-                  style={{
-                    ...styles.text,
-                    fontSize: styleUtils.fontSizes.small,
-                    fontWeight: styleUtils.fontWeights.medium,
-                    color: styleUtils.colors.text.body,
-                    flexShrink: 1,
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {languagesText}
-                </Text>
-              </>
-            )}
-          </View>
-
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              flexShrink: 0,
-              width: 84,
-            }}
-          >
-            {footerSocials.map((social) => (
-              <View
-                key={social.key}
-                style={{
-                  width: 24,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Link src={social.link}>
-                  <Image
-                    src={socialIconMap[social.key]}
-                    style={{
-                      width: social.key === "whatsapp" ? 17 : 16,
-                      height: social.key === "whatsapp" ? 17 : 16,
-                      objectFit: "contain",
-                    }}
-                  />
-                </Link>
-              </View>
-            ))}
-          </View>
-        </View>
+        />
       )}
     </Page>
   );

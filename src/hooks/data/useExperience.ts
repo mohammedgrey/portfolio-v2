@@ -118,7 +118,7 @@ const useExperience = () => {
       highlights: [
         {
           id: "erp",
-          text: "Built a configuration-driven UI framework for an ERP product, so new screens are defined in configuration instead of code, cutting the time needed to add features.",
+          text: "Built a configuration-driven UI framework for an ERP product, letting the team add screens through configuration instead of code.",
         },
         {
           id: "products",
