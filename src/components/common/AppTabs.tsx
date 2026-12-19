@@ -48,7 +48,8 @@ const AppTabs: FC<AppTabsProps> = ({
     }
   };
 
-  const baseTabClasses = "px-4 py-2 text-sm transition-colors duration-200";
+  const baseTabClasses =
+    "cursor-pointer px-4 py-2 text-sm transition-colors duration-200";
 
   const underlinedClasses = {
     inactive:
