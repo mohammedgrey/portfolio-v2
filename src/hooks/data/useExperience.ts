@@ -30,16 +30,16 @@ const useExperience = () => {
           text: "Investigate and resolve production issues in live products, including safely correcting data in SQL Server.",
         },
         {
+          id: "login-tool",
+          text: "Build automation tools that speed up development and testing, such as a Seha sign-in tool that cut test setup time by 70%.",
+        },
+        {
           id: "ai-workflow",
           text: "Created the AI development workflow followed by the 17-person development team (5 squads), and maintain its shared library of 25 reusable AI skills for planning, testing, code review and deployment.",
         },
         {
           id: "workspace",
           text: "Built the development team's central Notion workspace for projects, sprints, vacations and onboarding, with automatic Microsoft Teams reminders, cutting onboarding time from about a day to under an hour.",
-        },
-        {
-          id: "login-tool",
-          text: "Build automation tools that speed up development and testing, such as a Seha sign-in tool that cut test setup time by 70%.",
         },
       ],
       technologies: [
