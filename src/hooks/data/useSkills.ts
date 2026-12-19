@@ -35,7 +35,6 @@ const useSkills = () => {
       category: "Integration & APIs",
       skills: [
         TechEnum.RestApis,
-        TechEnum.JSON,
         TechEnum.FHIR,
         TechEnum.OAuth,
         TechEnum.OpenApi,
