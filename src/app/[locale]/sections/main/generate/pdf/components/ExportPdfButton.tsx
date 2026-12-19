@@ -4,14 +4,15 @@ import { AnalyticsEvent, trackEvent } from "@/lib/analytics";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import { type FC, useMemo } from "react";
 import { CookiesProvider } from "react-cookie";
-import { ResumeConfigState } from "../../ResumeConfig";
+import { ResumeConfigState } from "../../resumeOptions";
 import PdfDocument from "../PdfDocument";
 
 export type ExportPdfButtonProps = Readonly<{
-  config?: ResumeConfigState;
+  config: ResumeConfigState;
+  disabled?: boolean;
 }>;
 
-const ExportPdfButton: FC<ExportPdfButtonProps> = ({ config }) => {
+const ExportPdfButton: FC<ExportPdfButtonProps> = ({ config, disabled }) => {
   const t = useAppTranslations("HomePage");
 
   const document = useMemo(
@@ -33,15 +34,16 @@ const ExportPdfButton: FC<ExportPdfButtonProps> = ({ config }) => {
       fileName="Resume • Mohammed Dawood.pdf"
       onClick={() =>
         trackEvent(AnalyticsEvent.ResumePdfGenerate, {
-          showSkills: config?.showSkills,
-          showExperience: config?.showExperience,
-          showEducation: config?.showEducation,
-          showInterests: config?.showInterests,
+          showBio: config.showBio,
+          sections: config.sections
+            .filter(({ enabled }) => enabled)
+            .map(({ id }) => id)
+            .join(","),
         })
       }
     >
       {({ loading }) => (
-        <Button className="w-full" disabled={loading}>
+        <Button className="w-full" disabled={disabled || loading}>
           {t("generate.action")}
         </Button>
       )}

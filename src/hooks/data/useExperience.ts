@@ -1,6 +1,7 @@
 import { ExperienceItem } from "@/types/common";
 import { TechEnum, WorkTypeEnum } from "@/types/enums";
 
+// Months are zero-based: new Date(2025, 2) is March 2025.
 const useExperience = () => {
   const experienceItems: ExperienceItem[] = [
     {
@@ -9,16 +10,51 @@ const useExperience = () => {
       position: "Senior Software Engineer | Squad Lead",
       location: "Riyadh, Saudi Arabia",
       workType: WorkTypeEnum.OnSite,
-      startDate: new Date(2025, 2), // March 2025
-      endDate: null, // Present
-      description:
-        "Worked on national-scale Saudi healthcare platforms including Sehaty and Seha, two of the most widely used MOH initiatives in the country, using React, Next.js, TypeScript, SQL, and .NET.\n\nLed a squad of 3-5 engineers across multiple related projects, coordinating delivery, removing blockers, and aligning execution across team members.\n\nBuilt an internal role-based login tool for Seha that reduced manual testing setup time by 70%, with the improvement benefiting both the development and QA teams.\n\nIncorporated AI-assisted development workflows using Cursor, Claude Code, GitHub Copilot, and Codex to accelerate delivery and improve code quality.\n\nIntroduced lightweight tracking and documentation that improved team visibility and cut documentation-based onboarding time from roughly a day to under an hour.\n\nConducted interviews for senior frontend roles and helped evaluate candidates for technical and team fit.",
+      startDate: new Date(2025, 2),
+      endDate: null,
+      highlights: [
+        {
+          id: "squad",
+          text: "Lead a squad of 6+ engineers across 8+ healthcare products on Seha, the national health platform, from requirements to production.",
+        },
+        {
+          id: "frontend",
+          text: "Build the frontend of the squad's products with React and TypeScript, including eligibility, provider onboarding and referrals.",
+        },
+        {
+          id: "integrations",
+          text: "Lead design decisions for the squad's integrations with national health insurance systems.",
+        },
+        {
+          id: "backend",
+          text: "Build backend services in .NET and SQL Server, including approval workflows, scheduled jobs and 150+ automated tests.",
+        },
+        {
+          id: "support",
+          text: "Support live products, including financial reporting, by investigating production issues and safely correcting data.",
+        },
+        {
+          id: "ai-workflow",
+          text: "Created the AI development workflow followed by the 17-person development team (5 squads), and maintain its shared library of 25 reusable AI skills for planning, testing, code review and deployment.",
+        },
+        {
+          id: "workspace",
+          text: "Built the development team's central Notion workspace for projects, sprints, vacations and onboarding, with automatic Microsoft Teams reminders, cutting onboarding time from about a day to under an hour.",
+        },
+        {
+          id: "login-tool",
+          text: "Built an internal login tool that cut manual test setup time by 70% for the development and QA teams.",
+        },
+      ],
       technologies: [
         { label: "React", value: TechEnum.React },
-        { label: "Next.js", value: TechEnum.NextJS },
         { label: "TypeScript", value: TechEnum.Typescript },
-        { label: "SQL", value: TechEnum.SQL },
         { label: ".NET", value: TechEnum.DotNet },
+        { label: "SQL Server", value: TechEnum.SQLServer },
+        { label: "REST APIs", value: TechEnum.RestApis },
+        { label: "FHIR", value: TechEnum.FHIR },
+        { label: "Postman", value: TechEnum.Postman },
+        { label: "Power Automate", value: TechEnum.PowerAutomate },
       ],
     },
     {
@@ -27,10 +63,22 @@ const useExperience = () => {
       position: "Senior Software Engineer",
       location: "Riyadh, Saudi Arabia",
       workType: WorkTypeEnum.Remote,
-      startDate: new Date(2024, 2), // March 2024
-      endDate: new Date(2025, 1), // February 2025
-      description:
-        "Built and maintained Masroof, a Ministry of Education-backed school management platform serving 250,000+ students and 1,350+ schools across Saudi Arabia, with a React Native mobile app and a React admin dashboard.\n\nPerformed code reviews to uphold code quality, consistency, and engineering standards across the codebase.\n\nWorked in an Agile environment with iterative planning and delivery cycles.",
+      startDate: new Date(2024, 2),
+      endDate: new Date(2025, 1),
+      highlights: [
+        {
+          id: "masroof",
+          text: "Built and maintained Masroof, a Ministry of Education-backed school purchasing and payments platform serving 250,000+ students and 1,350+ schools across Saudi Arabia, with a React Native mobile app and a React admin dashboard.",
+        },
+        {
+          id: "digitization",
+          text: "Helped digitize the end-to-end purchase and payment process between schools, suppliers and parents, reducing paper-based cash transactions.",
+        },
+        {
+          id: "code-reviews",
+          text: "Performed code reviews to uphold code quality, consistency, and engineering standards across the codebase.",
+        },
+      ],
       technologies: [
         { label: "React", value: TechEnum.React },
         { label: "React Native", value: TechEnum.ReactNative },
@@ -43,10 +91,18 @@ const useExperience = () => {
       position: "Software Engineer",
       location: "Doha, Qatar",
       workType: WorkTypeEnum.RemoteContract,
-      startDate: new Date(2023, 9), // October 2023
-      endDate: new Date(2024, 1), // February 2024
-      description:
-        "Developed the KalamTime chat application with React Native, focusing on reliable messaging flows and mobile performance.\n\nImplemented real-time messaging using WebSockets and integrated native device modules for location access, camera, and contacts syncing.",
+      startDate: new Date(2023, 9),
+      endDate: new Date(2024, 1),
+      highlights: [
+        {
+          id: "chat-app",
+          text: "Developed the KalamTime chat application with React Native, focusing on reliable messaging flows and mobile performance.",
+        },
+        {
+          id: "real-time",
+          text: "Built real-time messaging with WebSockets and added location, camera, and contacts syncing features.",
+        },
+      ],
       technologies: [
         { label: "MongoDB", value: TechEnum.MongoDB },
         { label: "Express", value: TechEnum.Express },
@@ -61,15 +117,23 @@ const useExperience = () => {
       position: "Software Engineer",
       location: "Cairo, Egypt",
       workType: WorkTypeEnum.Remote,
-      startDate: new Date(2022, 9), // October 2022
-      endDate: new Date(2023, 9), // October 2023
-      description:
-        "Shipped features across four distinct products spanning hotel booking, ERP, virtual office, and food delivery, demonstrating versatility across product domains using React, React Native, Next.js, Node.js, MongoDB, and TypeScript.\n\nContributed to frontend hiring decisions through candidate interviews and technical evaluations.",
+      startDate: new Date(2022, 9),
+      endDate: new Date(2023, 9),
+      highlights: [
+        {
+          id: "erp",
+          text: "Built a flexible interface for an ERP product that shows each role its own screens, cutting the time needed to add new features.",
+        },
+        {
+          id: "products",
+          text: "Shipped web and mobile features for hotel booking, virtual office and food delivery products with React and React Native.",
+        },
+      ],
       technologies: [
-        { label: "React Native", value: TechEnum.ReactNative },
-        { label: "Next.js", value: TechEnum.NextJS },
         { label: "Node.js", value: TechEnum.NodeJS },
         { label: "MongoDB", value: TechEnum.MongoDB },
+        { label: "Next.js", value: TechEnum.NextJS },
+        { label: "React Native", value: TechEnum.ReactNative },
         { label: "TypeScript", value: TechEnum.Typescript },
       ],
     },
@@ -79,13 +143,22 @@ const useExperience = () => {
       position: "Software Engineer",
       location: "Cairo, Egypt",
       workType: WorkTypeEnum.OnSite,
-      startDate: new Date(2021, 6), // July 2021
-      endDate: new Date(2022, 8), // September 2022
-      description:
-        "Contributed to EPX (international shipping web app), Gebhaly (e-commerce web app), and the Gebhaly Chrome extension using React and Next.js.\n\nTook full ownership of EPX and the Chrome extension, leading feature development on both products end to end.",
+      startDate: new Date(2021, 6),
+      endDate: new Date(2022, 8),
+      highlights: [
+        {
+          id: "epx",
+          text: "Took full ownership of EPX, an international shipping web app in React and Next.js, including its workflows and tracking screens.",
+        },
+        {
+          id: "e-commerce",
+          text: "Contributed to the Gebhaly e-commerce web app and owned its Chrome extension.",
+        },
+      ],
       technologies: [
         { label: "React", value: TechEnum.React },
         { label: "Next.js", value: TechEnum.NextJS },
+        { label: "NestJS", value: TechEnum.NestJS },
         { label: "TypeScript", value: TechEnum.Typescript },
       ],
     },
@@ -95,10 +168,14 @@ const useExperience = () => {
       position: "Software Engineer Intern",
       location: "Cairo, Egypt",
       workType: WorkTypeEnum.Remote,
-      startDate: new Date(2020, 8), // September 2020
-      endDate: new Date(2020, 9), // October 2020
-      description:
-        "Supported the EGY Schools system using Flutter, React, and Node.js during a software engineering internship.",
+      startDate: new Date(2020, 8),
+      endDate: new Date(2020, 9),
+      highlights: [
+        {
+          id: "internship",
+          text: "Supported the EGY Schools system using Flutter, React, and Node.js during a software engineering internship.",
+        },
+      ],
       technologies: [
         { label: "Flutter", value: TechEnum.Flutter },
         { label: "React", value: TechEnum.React },

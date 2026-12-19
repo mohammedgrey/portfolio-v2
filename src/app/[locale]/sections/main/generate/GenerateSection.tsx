@@ -9,18 +9,14 @@ import { PDFViewer } from "@react-pdf/renderer";
 import { Circle } from "lucide-react";
 import { type FC, useEffect, useRef, useState } from "react";
 import { CookiesProvider } from "react-cookie";
+import useResumeConfig from "./hooks/useResumeConfig";
 import ExportPdfButton from "./pdf/components/ExportPdfButton";
 import PdfDocument from "./pdf/PdfDocument";
-import ResumeConfig, { ResumeConfigState } from "./ResumeConfig";
+import ResumeConfig from "./ResumeConfig";
 
 const GenerateSection: FC = () => {
   const t = useAppTranslations("HomePage");
-  const [config, setConfig] = useState<ResumeConfigState>({
-    showSkills: true,
-    showExperience: true,
-    showEducation: true,
-    showInterests: true,
-  });
+  const { pdfConfig, isPdfOutdated, ...builder } = useResumeConfig();
   const [isMobileDevice, setIsMobileDevice] = useState(false);
   const pdfViewerRef = useRef<HTMLIFrameElement | null>(null);
 
@@ -49,9 +45,9 @@ const GenerateSection: FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl mx-auto">
           {/* Left: Configuration Panel */}
           <div className="lg:col-span-4">
-            <div className="sticky top-4 space-y-4">
-              <ResumeConfig onConfigChange={setConfig} />
-              <ExportPdfButton config={config} />
+            <div className="flex flex-col gap-4 lg:h-[700px]">
+              <ResumeConfig {...builder} />
+              <ExportPdfButton config={pdfConfig} disabled={isPdfOutdated} />
             </div>
           </div>
 
@@ -74,14 +70,14 @@ const GenerateSection: FC = () => {
             ) : null}
             <PDFViewer
               innerRef={pdfViewerRef}
-              key={JSON.stringify(config)}
+              key={JSON.stringify(pdfConfig)}
               className="rounded-md w-full border shadow-sm"
               height={700}
               showToolbar={false}
               width="100%"
             >
               <CookiesProvider>
-                <PdfDocument config={config} />
+                <PdfDocument config={pdfConfig} />
               </CookiesProvider>
             </PDFViewer>
           </div>

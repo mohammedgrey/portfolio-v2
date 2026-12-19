@@ -9,7 +9,7 @@ export enum ProjectTypeEnum {
 }
 
 export enum ProjectNameEnum {
-  CNHI_PROJECTS = "Council of National Health Insurance (CNHI) Projects",
+  CNHI_PROJECTS = "CNHI Projects",
   DIGITAL_TWIN = "Digital Twin (Sehaty)",
   CAPACITY_DEMAND = "Capacity and Demand",
   OPEN_DATA = "Open Data",
@@ -38,8 +38,8 @@ export enum TechEnum {
   Expo = "Expo",
   NextJS = "Next.js",
   NestJS = "NestJS",
-  Typescript = "Typescript",
-  JavaScript = "Javascript",
+  Typescript = "TypeScript",
+  JavaScript = "JavaScript",
   NodeJS = "Node.js",
   Docker = "Docker",
   AI = "AI Tools",
@@ -68,6 +68,15 @@ export enum TechEnum {
   OOP = "OOP",
   CI_CD = "CI/CD",
   Git = "Git",
+  RestApis = "REST APIs",
+  JSON = "JSON",
+  FHIR = "FHIR",
+  OAuth = "OAuth 2.0",
+  OpenApi = "OpenAPI / Swagger",
+  Postman = "Postman",
+  WebSockets = "WebSockets",
+  TSQL = "T-SQL",
+  PowerAutomate = "Power Automate",
 }
 
 export enum WorkTypeEnum {

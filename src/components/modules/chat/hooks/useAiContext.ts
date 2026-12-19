@@ -66,7 +66,7 @@ const useAiContext = () => {
         .map((technology) => technology.label)
         .join(", ");
 
-      return `${index + 1}. ${experience.company.toUpperCase()} (${formatMonthYear(experience.startDate)} - ${formatMonthYear(experience.endDate)}) - ${experience.position}, ${experience.location} (${formatWorkType(experience.workType)})\n   - ${experience.description}\n   - Technologies: ${technologies}`;
+      return `${index + 1}. ${experience.company.toUpperCase()} (${formatMonthYear(experience.startDate)} - ${formatMonthYear(experience.endDate)}) - ${experience.position}, ${experience.location} (${formatWorkType(experience.workType)})\n${experience.highlights.map((highlight) => `   - ${highlight.text}`).join("\n")}\n   - Technologies: ${technologies}`;
     })
     .join("\n\n");
 
@@ -121,7 +121,7 @@ You should respond in the same language the user is using.
 Here is some context about Mohammed Dawood's portfolio and projects:
 - Today's date is ${currentDate}.
 - The current year is ${currentYear}.
-- Mohammed Dawood is a software engineer specializing in web and mobile applications. Expert in Frontend and React.
+- Mohammed Dawood is a software engineer and squad lead who works across frontend, backend and integrations. React is his strongest area.
 - He started his professional software engineering career in September 2020.
 - He has experience with technologies such as ${allSkills}.
 - His portfolio showcases various projects demonstrating his skills and expertise in these technologies.

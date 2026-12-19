@@ -3,6 +3,13 @@ import { InterestItem } from "@/types/common";
 const useInterests = () => {
   const interestItems: InterestItem[] = [
     {
+      id: "rzerve",
+      title: "Rzerve (Startup)",
+      description:
+        "Built a booking SaaS product with a friend, designed to be flexible enough for any type of business, using Vue.js and Nuxt.js",
+      category: "Startup",
+    },
+    {
       id: "machathon",
       title: "STP Machathon-3",
       description: "2nd place winner in a computer vision competition",

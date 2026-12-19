@@ -6,11 +6,11 @@ import { Document, Font } from "@react-pdf/renderer";
 import { NextIntlClientProvider } from "next-intl";
 import { FC } from "react";
 import { useCookies } from "react-cookie";
-import { ResumeConfigState } from "../ResumeConfig";
+import { ResumeConfigState } from "../resumeOptions";
 import PdfContent from "./PdfContent";
 
 interface PdfDocumentProps {
-  config?: ResumeConfigState;
+  config: ResumeConfigState;
 }
 
 const PdfDocument: FC<PdfDocumentProps> = ({ config }) => {

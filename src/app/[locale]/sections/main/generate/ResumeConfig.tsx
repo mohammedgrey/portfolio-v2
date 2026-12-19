@@ -1,102 +1,147 @@
 "use client";
 
+import AppTabs from "@/components/common/AppTabs";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useAppTranslations } from "@/i18n";
 import { AnalyticsEvent, trackEvent } from "@/lib/analytics";
-import { type FC, useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { type FC } from "react";
+import SkillChips from "./components/SkillChips";
+import SortableToggleList from "./components/SortableToggleList";
+import type { UseResumeConfigReturn } from "./hooks/useResumeConfig";
+import type { ResumeConfigState, ResumeSectionId } from "./resumeOptions";
 
-interface ResumeConfigProps {
-  onConfigChange?: (config: ResumeConfigState) => void;
-}
+export type ResumeConfigProps = Readonly<
+  Pick<
+    UseResumeConfigReturn,
+    | "config"
+    | "setConfig"
+    | "resetConfig"
+    | "isDefault"
+    | "skillCategories"
+    | "currentJob"
+  >
+>;
 
-export interface ResumeConfigState {
-  showSkills: boolean;
-  showExperience: boolean;
-  showEducation: boolean;
-  showInterests: boolean;
-}
-
-const ResumeConfig: FC<ResumeConfigProps> = ({ onConfigChange }) => {
+const ResumeConfig: FC<ResumeConfigProps> = ({
+  config,
+  setConfig,
+  resetConfig,
+  isDefault,
+  skillCategories,
+  currentJob,
+}) => {
   const t = useAppTranslations("HomePage");
 
-  const [config, setConfig] = useState<ResumeConfigState>({
-    showSkills: true,
-    showExperience: true,
-    showEducation: true,
-    showInterests: true,
-  });
-
-  const handleToggle = (key: keyof ResumeConfigState) => {
-    const newConfig = { ...config, [key]: !config[key] };
-    setConfig(newConfig);
-    onConfigChange?.(newConfig);
+  const updateConfig = (changes: Partial<ResumeConfigState>) => {
+    setConfig({ ...config, ...changes });
     trackEvent(AnalyticsEvent.ResumeConfigChange, {
-      section: key,
-      enabled: newConfig[key],
+      section: Object.keys(changes).join(","),
     });
   };
 
-  return (
-    <div className="space-y-4">
-      <Card className="p-6 space-y-6">
+  const handleSkillToggle = (skill: string) => {
+    updateConfig({
+      hiddenSkills: config.hiddenSkills.includes(skill)
+        ? config.hiddenSkills.filter((hidden) => hidden !== skill)
+        : [...config.hiddenSkills, skill],
+    });
+  };
+
+  const findSkillGroup = (id: string) =>
+    skillCategories.find((category) => category.id === id);
+
+  const tabs = [
+    {
+      label: t("generate.builder.sectionsTitle"),
+      content: (
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold flex items-center gap-2">
-            {t("generate.customize")}
-          </h3>
-          <p className="text-sm text-muted-foreground">
-            {t("generate.customizeDesc")}
+          <div className="flex items-center justify-between rounded-md border p-2 ps-3">
+            <Label htmlFor="show-bio" className="cursor-pointer font-normal">
+              {t("generate.sections.bio")}
+            </Label>
+            <Switch
+              id="show-bio"
+              checked={config.showBio}
+              onCheckedChange={(showBio) => updateConfig({ showBio })}
+            />
+          </div>
+          <SortableToggleList
+            items={config.sections}
+            getLabel={(id) => t(`generate.sections.${id as ResumeSectionId}`)}
+            onChange={(sections) => updateConfig({ sections })}
+          />
+        </div>
+      ),
+    },
+    {
+      label: t("generate.builder.skillsTitle"),
+      content: (
+        <div className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            {t("generate.builder.skillsHint")}
           </p>
+          <SortableToggleList
+            items={config.skillGroups}
+            getLabel={(id) => findSkillGroup(id)?.category ?? id}
+            renderDetails={(id) => (
+              <SkillChips
+                skills={findSkillGroup(id)?.skills ?? []}
+                hiddenSkills={config.hiddenSkills}
+                onToggle={handleSkillToggle}
+              />
+            )}
+            onChange={(skillGroups) => updateConfig({ skillGroups })}
+          />
         </div>
+      ),
+    },
+    {
+      label: t("generate.builder.highlightsTitle", {
+        company: currentJob.company,
+      }),
+      content: (
+        <SortableToggleList
+          items={config.highlights}
+          getLabel={(id) =>
+            currentJob.highlights.find((highlight) => highlight.id === id)
+              ?.text ?? id
+          }
+          onChange={(highlights) => updateConfig({ highlights })}
+        />
+      ),
+    },
+  ];
 
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="show-skills" className="cursor-pointer">
-              {t("generate.sections.skills")}
-            </Label>
-            <Switch
-              id="show-skills"
-              checked={config.showSkills}
-              onCheckedChange={() => handleToggle("showSkills")}
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <Label htmlFor="show-experience" className="cursor-pointer">
-              {t("generate.sections.experience")}
-            </Label>
-            <Switch
-              id="show-experience"
-              checked={config.showExperience}
-              onCheckedChange={() => handleToggle("showExperience")}
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <Label htmlFor="show-education" className="cursor-pointer">
-              {t("generate.sections.education")}
-            </Label>
-            <Switch
-              id="show-education"
-              checked={config.showEducation}
-              onCheckedChange={() => handleToggle("showEducation")}
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <Label htmlFor="show-interests" className="cursor-pointer">
-              {t("generate.sections.interests")}
-            </Label>
-            <Switch
-              id="show-interests"
-              checked={config.showInterests}
-              onCheckedChange={() => handleToggle("showInterests")}
-            />
-          </div>
+  return (
+    <Card className="gap-4 p-4 lg:min-h-0 lg:flex-1">
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-lg font-semibold">{t("generate.customize")}</h3>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={isDefault}
+            onClick={resetConfig}
+            startIcon={<RotateCcw className="size-3.5" />}
+          >
+            {t("generate.builder.reset")}
+          </Button>
         </div>
-      </Card>
-    </div>
+        <p className="text-sm text-muted-foreground">
+          {t("generate.customizeDesc")}
+        </p>
+      </div>
+      <AppTabs
+        tabs={tabs}
+        containerClassName="lg:min-h-0 lg:flex-1"
+        contentContainerClassName="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+      />
+    </Card>
   );
 };
 

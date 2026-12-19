@@ -13,7 +13,6 @@ const PdfExperienceItem: FC<PdfExperienceItemProps> = ({
   styleUtils,
 }) => {
   const { styles, colors, fontSizes, fontWeights } = styleUtils;
-  const descriptionParagraphs = experience.description.split(/\n\s*\n/);
 
   const formatDate = (date: Date | null) => {
     if (!date) return "Present";
@@ -63,9 +62,9 @@ const PdfExperienceItem: FC<PdfExperienceItemProps> = ({
 
       {/* Description */}
       <View style={{ ...styles.column, marginTop: 2 }}>
-        {descriptionParagraphs.map((paragraph, index) => (
+        {experience.highlights.map((highlight) => (
           <View
-            key={`${experience.id}-paragraph-${index}`}
+            key={highlight.id}
             style={{
               ...styles.row,
               alignItems: "flex-start",
@@ -92,7 +91,7 @@ const PdfExperienceItem: FC<PdfExperienceItemProps> = ({
                 flex: 1,
               }}
             >
-              {paragraph}
+              {highlight.text}
             </Text>
           </View>
         ))}

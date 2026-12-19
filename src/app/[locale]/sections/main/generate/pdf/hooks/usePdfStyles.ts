@@ -40,11 +40,14 @@ const usePdfStyles = () => {
     bold: 700,
   };
 
+  // Nothing may shrink: a page that gets too full would squash its text
+  // instead of moving it to the next page.
   const styles = StyleSheet.create({
     page: {
       fontFamily: "Raleway",
       fontSize: fontSizes.medium,
       padding: 24,
+      paddingBottom: 44, // Keeps content clear of the footer
       textAlign: isRtl ? "right" : "left",
       backgroundColor: "#fff",
       flexDirection: "column",
@@ -54,6 +57,7 @@ const usePdfStyles = () => {
       textAlign: isRtl ? "right" : "left",
       fontWeight: fontWeights.normal,
       color: colors.text.body,
+      flexShrink: 0,
     },
     row: {
       flexDirection: isRtl ? "row-reverse" : "row",
@@ -61,12 +65,14 @@ const usePdfStyles = () => {
       textAlign: isRtl ? "right" : "left",
       gap: 2,
       width: "100%",
+      flexShrink: 0,
     },
     column: {
       flexDirection: "column",
       alignItems: isRtl ? "flex-end" : "flex-start",
       gap: 2,
       width: "100%",
+      flexShrink: 0,
     },
     tableCol: {
       flex: 1,

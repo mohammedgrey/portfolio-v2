@@ -58,6 +58,11 @@ export type SocialType = {
   iconPngPath: string;
 };
 
+export type ExperienceHighlight = {
+  id: string;
+  text: string;
+};
+
 export type ExperienceItem = {
   id: string;
   company: string;
@@ -66,7 +71,7 @@ export type ExperienceItem = {
   workType: WorkTypeEnum;
   startDate: Date;
   endDate: Date | null;
-  description: string;
+  highlights: ExperienceHighlight[];
   technologies: Array<{
     label: string;
     value: TechEnum;

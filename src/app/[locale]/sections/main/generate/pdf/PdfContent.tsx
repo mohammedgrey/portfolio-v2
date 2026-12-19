@@ -1,22 +1,28 @@
 /* eslint-disable jsx-a11y/alt-text */
+import { personalInfo } from "@/data/personalInfo";
 import { socials } from "@/data/socials";
 import useEducation from "@/hooks/data/useEducation";
 import useExperience from "@/hooks/data/useExperience";
 import useInterests from "@/hooks/data/useInterests";
 import useSkills from "@/hooks/data/useSkills";
 import { Image, Link, Page, Text, View } from "@react-pdf/renderer";
-import { type FC } from "react";
-import { ResumeConfigState } from "../ResumeConfig";
+import { Fragment, type FC, type ReactNode } from "react";
+import {
+  pickEnabled,
+  RESUME_SECTION_IDS,
+  type ResumeConfigState,
+  type ResumeSectionId,
+} from "../resumeOptions";
 import PdfEducationItem from "./components/PdfEducationItem";
 import PdfExperienceItem from "./components/PdfExperienceItem";
 import PdfHeader from "./components/PdfHeader";
-import PdfInterests from "./components/PdfInterests";
+import PdfInterestItem from "./components/PdfInterestItem";
 import PdfSection from "./components/PdfSection";
-import PdfSkillsGrid from "./components/PdfSkillsGrid";
+import PdfSkillGroup from "./components/PdfSkillGroup";
 import usePdfStyles from "./hooks/usePdfStyles";
 
 interface PdfContentProps {
-  config?: ResumeConfigState;
+  config: ResumeConfigState;
 }
 
 const PdfContent: FC<PdfContentProps> = ({ config }) => {
@@ -51,80 +57,114 @@ const PdfContent: FC<PdfContentProps> = ({ config }) => {
     { key: "whatsapp", link: whatsappLink },
   ];
 
+  const visibleSkills = pickEnabled(skillCategories, config.skillGroups)
+    .map((category) => ({
+      ...category,
+      skills: category.skills.filter(
+        (skill) => !config.hiddenSkills.includes(skill),
+      ),
+    }))
+    .filter((category) => category.skills.length > 0);
+
+  const [currentJob, ...previousJobs] = experienceItems;
+  const visibleExperience = [
+    {
+      ...currentJob,
+      highlights: pickEnabled(currentJob.highlights, config.highlights),
+    },
+    ...previousJobs,
+  ];
+
+  const sections: Record<ResumeSectionId, ReactNode> = {
+    skills: visibleSkills.length > 0 && (
+      <PdfSection
+        title="SKILLS"
+        styleUtils={styleUtils}
+        iconSrc="/assets/icons/icons8/section-skills-icon.png"
+      >
+        {visibleSkills.map((category) => (
+          <PdfSkillGroup
+            key={category.id}
+            category={category}
+            styleUtils={styleUtils}
+          />
+        ))}
+      </PdfSection>
+    ),
+    experience: (
+      <PdfSection
+        title="EXPERIENCE"
+        styleUtils={styleUtils}
+        iconSrc="/assets/icons/icons8/section-experience-icon.png"
+        itemGap={8}
+      >
+        {visibleExperience.map((experience) => (
+          <PdfExperienceItem
+            key={experience.id}
+            experience={experience}
+            styleUtils={styleUtils}
+          />
+        ))}
+      </PdfSection>
+    ),
+    education: (
+      <PdfSection
+        title="EDUCATION"
+        styleUtils={styleUtils}
+        iconSrc="/assets/icons/icons8/section-education-icon.png"
+      >
+        {educationItems.map((education) => (
+          <PdfEducationItem
+            key={education.id}
+            education={education}
+            styleUtils={styleUtils}
+          />
+        ))}
+      </PdfSection>
+    ),
+    interests: (
+      <PdfSection
+        title="INTERESTS & ACTIVITIES"
+        styleUtils={styleUtils}
+        iconSrc="/assets/icons/icons8/section-interests-icon.png"
+      >
+        {interestItems.map((interest) => (
+          <PdfInterestItem
+            key={interest.id}
+            interest={interest}
+            styleUtils={styleUtils}
+          />
+        ))}
+      </PdfSection>
+    ),
+  };
+
+  const visibleSections = pickEnabled(
+    RESUME_SECTION_IDS.map((id) => ({ id })),
+    config.sections,
+  ).map(({ id }) => id);
+
   return (
     <Page size="A4" style={styles.page}>
       {/* Header with profile and contact info */}
-      <PdfHeader styleUtils={styleUtils} />
-
-      {/* Skills Section */}
-      {config?.showSkills !== false && (
-        <View style={{ marginBottom: 6 }}>
-          <PdfSection
-            title="SKILLS"
-            styleUtils={styleUtils}
-            iconSrc="/assets/icons/icons8/section-skills-icon.png"
+      <View style={{ ...styles.column, gap: 2 }}>
+        <PdfHeader styleUtils={styleUtils} />
+        {config.showBio && (
+          <Text
+            style={{
+              ...styles.text,
+              fontSize: styleUtils.fontSizes.small,
+              lineHeight: 1.4,
+            }}
           >
-            <PdfSkillsGrid
-              skillCategories={skillCategories}
-              styleUtils={styleUtils}
-            />
-          </PdfSection>
-        </View>
-      )}
+            {personalInfo.bio}
+          </Text>
+        )}
+      </View>
 
-      {/* Experience Section */}
-      {config?.showExperience !== false && (
-        <PdfSection
-          title="EXPERIENCE"
-          styleUtils={styleUtils}
-          iconSrc="/assets/icons/icons8/section-experience-icon.png"
-        >
-          <View style={{ ...styles.column, gap: 8 }}>
-            {experienceItems.map((experience) => (
-              <PdfExperienceItem
-                key={experience.id}
-                experience={experience}
-                styleUtils={styleUtils}
-              />
-            ))}
-          </View>
-        </PdfSection>
-      )}
-
-      {/* Education Section */}
-      {config?.showEducation !== false && (
-        <PdfSection
-          title="EDUCATION"
-          styleUtils={styleUtils}
-          iconSrc="/assets/icons/icons8/section-education-icon.png"
-        >
-          <View style={{ ...styles.column, gap: 6 }}>
-            {educationItems.map((education) => (
-              <PdfEducationItem
-                key={education.id}
-                education={education}
-                styleUtils={styleUtils}
-              />
-            ))}
-          </View>
-        </PdfSection>
-      )}
-
-      {/* Interests & Activities Section */}
-      {config?.showInterests !== false && (
-        <PdfSection
-          title="INTERESTS & ACTIVITIES"
-          styleUtils={styleUtils}
-          iconSrc="/assets/icons/icons8/section-interests-icon.png"
-        >
-          <PdfInterests
-            interests={interestItems}
-            languages={languages}
-            styleUtils={styleUtils}
-            showLanguages={false}
-          />
-        </PdfSection>
-      )}
+      {visibleSections.map((sectionId) => (
+        <Fragment key={sectionId}>{sections[sectionId]}</Fragment>
+      ))}
 
       {/* Footer Languages */}
       {(languages.length > 0 || socials.length > 0) && (
