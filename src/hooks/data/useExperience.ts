@@ -19,7 +19,7 @@ const useExperience = () => {
         },
         {
           id: "integrations",
-          text: "Lead design decisions for the squad's integrations with CNHI, covering patient eligibility and referrals.",
+          text: "Lead design decisions for the squad's integrations with CNHI.",
         },
         {
           id: "engineering",
@@ -118,7 +118,7 @@ const useExperience = () => {
       highlights: [
         {
           id: "erp",
-          text: "Built a flexible interface for an ERP product that shows each role its own screens, cutting the time needed to add new features.",
+          text: "Built a configuration-driven UI framework for an ERP product, so new screens are defined in configuration instead of code, cutting the time needed to add features.",
         },
         {
           id: "products",
