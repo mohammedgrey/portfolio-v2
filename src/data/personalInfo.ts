@@ -3,7 +3,7 @@ export const personalInfo = {
   firstName: "Mohammed",
   lastName: "Dawood",
   title: "Senior Software Engineer | Full-Stack & React Specialist",
-  bio: "Senior Software Engineer with 5+ years of experience building web and mobile apps. I work across frontend, backend and integrations, lead engineering teams, and build the workflows and automation that help them deliver faster.",
+  bio: "Senior Software Engineer with 5+ years of experience building software products. I work across frontend, backend and integrations, lead engineering teams, and build the workflows and automation that help them deliver faster.",
   email: "mohammedddawoodd@gmail.com",
   phone: "+966 53 620 9769",
   location: {
